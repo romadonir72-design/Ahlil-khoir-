@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mejelis Ahlil Khoir - Brumbungan kidul</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --emerald-950: #022c22;
+      --emerald-900: #064e3b;
+      --emerald-800: #065f46;
+      --emerald-700: #047857;
+      --gold-600: #b08920;
+      --gold-500: #c59b27;
+      --gold-400: #d9b44a;
+      --bg-page: #f7f5ee;
+      --bg-card: #ffffff;
+      --text-main: #1c2b26;
+      --text-muted: #52665e;
+      --border-soft: #e2dcc9;
+      --arabic-size: 1.95rem;
+    }
+
+    body.dark-mode {
+      --bg-page: #0a1612;
+      --bg-card: #12241e;
+      --text-main: #f0eee6;
+      --text-muted: #9eb3a9;
+      --border-soft: #213a31;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .font-arabic {
+      font-family: 'Amiri', 'Traditional Arabic', 'Scheherazade New', 'Noto Naskh Arabic', serif;
+      direction: rtl;
+      text-align: right;
+      line-height: 2.25;
+      font-size: var(--arabic-size);
+      word-spacing: 0.08em;
+    }
+
+    .font-arabic-center {
+      font-family: 'Amiri', 'Traditional Arabic', 'Scheherazade New', 'Noto Naskh Arabic', serif;
+      direction: rtl;
+      text-align: center;
+      line-height: 2.2;
+      font-size: var(--arabic-size);
+    }
+
+    .hero-pattern {
+      background-color: #064e3b;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(217, 180, 74, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 80% 10%, rgba(16, 185, 129, 0.22) 0%, transparent 40%),
+        repeating-linear-gradient(
+          45deg,
+          rgba(255, 255, 255, 0.03) 0px,
+          rgba(255, 255, 255, 0.03) 1px,
+          transparent 1px,
+          transparent 18px
+        ),
+        repeating-linear-gradient(
+          -45deg,
+          rgba(217, 180, 74, 0.04) 0px,
+          rgba(217, 180, 74, 0.04) 1px,
+          transparent 1px,
+          transparent 18px
+        );
+    }
+
+    .card-surface {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.15s ease;
+    }
+
+    .ayah-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.1rem;
+      height: 2.1rem;
+      padding: 0 0.35rem;
+      border-radius: 9999px;
+      border: 1.5px solid var(--gold-500);
+      background: rgba(197, 155, 39, 0.1);
+      color: var(--gold-600);
+      font-family: 'Amiri', serif;
+      font-size: 1.05rem;
+      line-height: 1;
+      vertical-align: middle;
+      margin: 0 0.25rem;
+    }
+
+    body.dark-mode .ayah-badge {
+      color: #f0cf65;
+      border-color: #d9b44a;
+      background: rgba(217, 180, 74, 0.14);
+    }
+
+    .tab-btn {
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #065f46, #047857);
+      color: #ffffff;
+      border-color: #c59b27;
+      box-shadow: 0 4px 12px rgba(6, 78, 59, 0.22);
+    }
+
+    body.dark-mode .tab-btn.active {
+      background: linear-gradient(135deg, #047857, #059669);
+      border-color: #d9b44a;
+    }
+
+    .tab-btn:not(.active) {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border-color: var(--border-soft);
+    }
+
+    .tasbih-btn {
+      transition: transform 0.08s ease, box-shadow 0.15s ease;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .tasbih-btn:active,
+    .tasbih-btn.pressed {
+      transform: scale(0.94);
+    }
+
+    .progress-ring-circle {
+      transition: stroke-dashoffset 0.25s ease;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="hero-pattern text-white border-b-4 border-[#c59b27] shadow-md">
+    <div class="max-w-3xl mx-auto px-4 pt-6 pb-5 text-center">
+      <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-white/10 border border-[#d9b44a]/60 mb-2.5">
+        <svg class="w-6 h-6 text-[#f0cf65]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2a7.5 7.5 0 0 0 0 15 7.5 7.5 0 0 0 5.64-2.56A8.5 8.5 0 1 1 12 2Zm5.5 2.5.94 2.06 2.06.94-2.06.94-.94 2.06-.94-2.06-2.06-.94 2.06-.94.94-2.06Z" />
+        </svg>
+      </div>
+      <p class="font-arabic-center text-[#f0cf65] text-xl leading-snug mb-1" aria-label="Bismillahirrahmanirrahim">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+      <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white">Mejelis Ahlil Khoir - Brumbungan kidul</h1>
+      <p class="text-xs sm:text-sm text-emerald-100/90 mt-1">Kumpulan Surat Yasin, Rotib Al-Haddad, Tahlil NU &amp; Dzikir Tasbih</p>
+
+      <!-- Reading Toolbar -->
+      <div class="mt-4 inline-flex flex-wrap items-center justify-center gap-2 bg-black/20 border border-white/15 rounded-full px-3 py-1.5 backdrop-blur-sm">
+        <span class="text-[11px] text-emerald-100 font-medium">Huruf Arab:</span>
+        <button id="fontDecBtn" type="button" class="px-2 py-0.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold transition" aria-label="Perkecil huruf Arab">A-</button>
+        <span id="fontSizeLabel" class="text-[11px] text-[#f0cf65] font-semibold min-w-[2.4rem] text-center">100%</span>
+        <button id="fontIncBtn" type="button" class="px-2 py-0.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold transition" aria-label="Perbesar huruf Arab">A+</button>
+        <span class="h-3.5 w-px bg-white/25 mx-0.5"></span>
+        <button id="darkModeBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/20 text-[11px] font-medium transition" aria-label="Ganti mode malam">
+          <span id="darkModeIcon">🌙</span>
+          <span id="darkModeText">Malam</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="sticky top-0 z-30 border-b shadow-sm backdrop-blur-md" style="background-color: color-mix(in srgb, var(--bg-page) 92%, transparent); border-color: var(--border-soft);" aria-label="Menu utama">
+    <div class="max-w-3xl mx-auto px-3 py-2.5">
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar sm:grid sm:grid-cols-4">
+        <button type="button" data-tab="yasin" class="tab-btn active flex-1 min-w-[115px] px-3 py-2 rounded-xl border text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5">
+          <span>📖</span>
+          <span>Surat Yasin</span>
+        </button>
+        <button type="button" data-tab="ratib" class="tab-btn flex-1 min-w-[135px] px-3 py-2 rounded-xl border text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5">
+          <span>📜</span>
+          <span>Rotib Al-Haddad</span>
+        </button>
+        <button type="button" data-tab="tahlil" class="tab-btn flex-1 min-w-[110px] px-3 py-2 rounded-xl border text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5">
+          <span>🤲</span>
+          <span>Tahlil NU</span>
+        </button>
+        <button type="button" data-tab="dzikir" class="tab-btn flex-1 min-w-[125px] px-3 py-2 rounded-xl border text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5">
+          <span>📿</span>
+          <span>Dzikir Tasbih</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-3xl w-full mx-auto px-3 sm:px-4 py-5 space-y-4">
+    <!-- TAB 1: SURAT YASIN -->
+    <section id="panel-yasin" class="tab-panel space-y-4">
+      <div class="card-surface rounded-2xl p-4 sm:p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b pb-3" style="border-color: var(--border-soft);">
+          <div>
+            <h2 class="text-lg font-bold text-[#065f46]" style="color: var(--text-main);">Surat Yasin (سُورَةُ يٰسٓ)</h2>
+            <p class="text-xs mt-0.5" style="color: var(--text-muted);">Surat ke-36 • Makkiyah • 83 Ayat</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="yasinStatus" class="text-[11px] px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-medium">Memuat 83 ayat...</span>
+            <button id="reloadYasinBtn" type="button" class="text-xs px-2.5 py-1 rounded-lg border font-medium hover:opacity-80 transition hidden" style="border-color: var(--border-soft); color: var(--text-main);">Muat Ulang</button>
+          </div>
+        </div>
+
+        <div class="mt-4 rounded-xl py-3 px-4 text-center" style="background: rgba(6, 95, 70, 0.06); border: 1px dashed var(--gold-500);">
+          <p class="font-arabic-center text-[#065f46]" style="color: var(--text-main);">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+        </div>
+
+        <div id="yasinList" class="mt-4 space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ROTIB AL-HADDAD -->
+    <section id="panel-ratib" class="tab-panel hidden space-y-4">
+      <div class="card-surface rounded-2xl p-4 sm:p-5 shadow-sm">
+        <div class="border-b pb-3" style="border-color: var(--border-soft);">
+          <h2 class="text-lg font-bold" style="color: var(--text-main);">Rotib Al-Haddad (رَاتِبُ الْحَدَّادِ)</h2>
+          <p class="text-xs mt-0.5" style="color: var(--text-muted);">Karya Al-Habib Abdullah bin Alawi Al-Haddad • Ketuk tombol hitungan untuk menandai bacaan</p>
+        </div>
+        <div id="ratibList" class="mt-4 space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: TAHLIL NU -->
+    <section id="panel-tahlil" class="tab-panel hidden space-y-4">
+      <div class="card-surface rounded-2xl p-4 sm:p-5 shadow-sm">
+        <div class="border-b pb-3" style="border-color: var(--border-soft);">
+          <h2 class="text-lg font-bold" style="color: var(--text-main);">Tahlil NU (تَهْلِيْلُ نَهْضَةِ الْعُلَمَاءِ)</h2>
+          <p class="text-xs mt-0.5" style="color: var(--text-muted);">Susunan bacaan tahlil &amp; doa arwah • Ketuk tombol hitungan pada bacaan berulang</p>
+        </div>
+        <div id="tahlilList" class="mt-4 space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: DZIKIR TASBIH -->
+    <section id="panel-dzikir" class="tab-panel hidden space-y-4">
+      <div class="card-surface rounded-2xl p-5 sm:p-6 shadow-sm text-center">
+        <span class="inline-block text-[11px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-100 text-amber-900 mb-3">Wirid &amp; Tasbih Digital</span>
+        <div class="rounded-2xl px-4 py-5 border" style="background: rgba(6, 95, 70, 0.05); border-color: var(--gold-500);">
+          <p class="font-arabic-center font-bold leading-loose" style="color: var(--text-main);">
+            يَا فَتَّاحُ يَا رَزَّاقُ ، يَا عَزِيزُ يَا وَدُودُ ، يَا اللَّهُ يَا كَرِيمُ
+          </p>
+          <p class="text-xs sm:text-sm font-medium mt-2" style="color: var(--text-muted);">
+            Yā Fattāḥu Yā Razzāq, Yā 'Azīzu Yā Wadūd, Yā Allāhu Yā Karīm
+          </p>
+          <p class="text-[11px] mt-1 opacity-80" style="color: var(--text-muted);">
+            “Wahai Yang Maha Pembuka, Maha Pemberi Rezeki, Maha Perkasa, Maha Pengasih, Ya Allah Yang Maha Mulia”
+          </p>
+        </div>
+
+        <!-- Target selector -->
+        <div class="mt-5 flex flex-wrap items-center justify-center gap-1.5">
+          <span class="text-xs font-medium mr-1" style="color: var(--text-muted);">Target:</span>
+          <button type="button" data-target="33" class="target-btn px-3 py-1 rounded-full text-xs font-semibold border transition">33</button>
+          <button type="button" data-target="99" class="target-btn px-3 py-1 rounded-full text-xs font-semibold border transition">99</button>
+          <button type="button" data-target="100" class="target-btn px-3 py-1 rounded-full text-xs font-semibold border transition">100</button>
+          <button type="button" data-target="1000" class="target-btn px-3 py-1 rounded-full text-xs font-semibold border transition">1000</button>
+          <button type="button" data-target="0" class="target-btn px-3 py-1 rounded-full text-xs font-semibold border transition">Bebas</button>
+        </div>
+
+        <!-- Progress Ring + Main Tasbih Button -->
+        <div class="relative mt-6 mx-auto w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center">
+          <svg class="absolute inset-0 w-full h-full" viewBox="0 0 220 220" aria-hidden="true">
+            <circle cx="110" cy="110" r="98" fill="none" stroke="currentColor" stroke-width="10" class="opacity-15" style="color: var(--text-muted);" />
+            <circle id="tasbihRing" cx="110" cy="110" r="98" fill="none" stroke="#c59b27" stroke-width="10" stroke-linecap="round" class="progress-ring-circle" stroke-dasharray="615.75" stroke-dashoffset="615.75" />
+          </svg>
+
+          <button id="tasbihBtn" type="button" class="tasbih-btn relative z-10 w-44 h-44 sm:w-52 sm:h-52 rounded-full hero-pattern text-white shadow-xl border-4 border-[#d9b44a] flex flex-col items-center justify-center focus:outline-none focus:ring-4 focus:ring-[#d9b44a]/50 cursor-pointer" aria-label="Tambah hitungan tasbih">
+            <span class="text-[11px] uppercase tracking-widest text-emerald-100/90 font-medium">Tekan Tasbih</span>
+            <span id="tasbihCount" class="text-5xl sm:text-6xl font-bold tabular-nums my-1 text-white">0</span>
+            <span id="tasbihTargetText" class="text-xs text-[#f0cf65] font-semibold">Target: 33</span>
+          </button>
+        </div>
+
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-3 text-xs" style="color: var(--text-muted);">
+          <div class="px-3 py-1.5 rounded-xl border" style="border-color: var(--border-soft);">
+            Total Putaran: <strong id="tasbihCycles" style="color: var(--text-main);">0</strong>
+          </div>
+          <div class="px-3 py-1.5 rounded-xl border" style="border-color: var(--border-soft);">
+            Total Keseluruhan: <strong id="tasbihTotal" style="color: var(--text-main);">0</strong>
+          </div>
+        </div>
+
+        <!-- Secondary Tasbih Controls -->
+        <div class="mt-5 flex items-center justify-center gap-2.5 flex-wrap">
+          <button id="tasbihUndoBtn" type="button" class="px-3.5 py-2 rounded-xl border text-xs font-semibold hover:opacity-80 transition" style="border-color: var(--border-soft); color: var(--text-main);">↩ Kurangi 1</button>
+          <button id="tasbihSoundBtn" type="button" class="px-3.5 py-2 rounded-xl border text-xs font-semibold hover:opacity-80 transition" style="border-color: var(--border-soft); color: var(--text-main);">🔊 Suara: Aktif</button>
+          <button id="tasbihResetBtn" type="button" class="px-3.5 py-2 rounded-xl border border-red-300 text-red-700 bg-red-50 hover:bg-red-100 text-xs font-semibold transition">↺ Reset</button>
+        </div>
+        <p class="text-[11px] mt-3" style="color: var(--text-muted);">Tips: Anda juga dapat menekan tombol <kbd class="px-1.5 py-0.5 rounded border text-[10px]" style="border-color: var(--border-soft);">Spasi</kbd> di keyboard untuk menambah hitungan tasbih.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer: Tombol Pembuat Aplikasi -->
+  <footer class="mt-8 border-t py-6 px-4 text-center" style="background-color: var(--bg-card); border-color: var(--border-soft);">
+    <div class="max-w-3xl mx-auto flex justify-center">
+      <a
+        id="waCreatorBtn"
+        href="https://wa.me/6283119840378?text=%D8%B4%D9%83%D8%B1%D8%A7%20%D8%A7%D9%87%D9%84%D8%A7%20%D9%88%20%D8%B3%D9%87%D9%84%D8%A7"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-[#16a34a] hover:bg-[#15803d] text-white font-semibold text-sm shadow-md transition transform active:scale-95"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12.04 2a9.9 9.9 0 0 0-8.46 15.07L2 22l5.08-1.52A9.9 9.9 0 1 0 12.04 2Zm5.8 14.08c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.14-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.19-1.18-1.57-1.18-3s.75-2.12 1.02-2.41c.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.75 1.24 1.61 2 1.1.99 2.04 1.29 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38Z" />
+        </svg>
+        <span>Pembuat Aplikasi</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- In-page Reset Confirmation Modal -->
+  <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 px-4">
+    <div class="card-surface rounded-2xl max-w-sm w-full p-5 shadow-2xl text-center space-y-4">
+      <h3 class="text-base font-bold" style="color: var(--text-main);">Reset Hitungan Tasbih?</h3>
+      <p class="text-xs" style="color: var(--text-muted);">Hitungan saat ini akan dikembalikan ke 0. Total putaran tetap dapat Anda reset atau simpan.</p>
+      <div class="flex items-center justify-center gap-2">
+        <button id="cancelResetBtn" type="button" class="flex-1 py-2 rounded-xl border text-xs font-semibold" style="border-color: var(--border-soft); color: var(--text-main);">Batal</button>
+        <button id="confirmResetBtn" type="button" class="flex-1 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-semibold">Reset ke 0</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-full bg-[#064e3b] text-white text-xs font-semibold shadow-lg border border-[#d9b44a]"></div>
+
+  <script>
+    // Embedded verified Ayat 1-34 of Surat Yasin (auto-upgraded to full 83 ayat via public CORS API)
+    const YASIN_FALLBACK = [
+      { n: 1, ar: "يٰسٓ" },
+      { n: 2, ar: "وَالۡقُرۡاٰنِ الۡحَكِيۡمِ" },
+      { n: 3, ar: "اِنَّكَ لَمِنَ الۡمُرۡسَلِيۡنَۙ" },
+      { n: 4, ar: "عَلٰى صِرَاطٍ مُّسۡتَقِيۡمٍؕ‏" },
+      { n: 5, ar: "تَنۡزِيۡلَ الۡعَزِيۡزِ الرَّحِيۡمِ" },
+      { n: 6, ar: "لِتُنۡذِرَ قَوۡمًا مَّاۤ اُنۡذِرَ اٰبَآؤُهُمۡ فَهُمۡ غٰفِلُوۡنَ" },
+      { n: 7, ar: "لَقَدۡ حَقَّ الۡقَوۡلُ عَلٰٓى اَكۡثَرِهِمۡ فَهُمۡ لَا يُؤۡمِنُوۡنَ" },
+      { n: 8, ar: "اِنَّا جَعَلۡنَا فِىۡۤ اَعۡنَاقِهِمۡ اَغۡلٰلًا فَهِىَ اِلَى الۡاَ ذۡقَانِ فَهُمۡ مُّقۡمَحُوۡنَ" },
+      { n: 9, ar: "وَجَعَلۡنَا مِنۡۢ بَيۡنِ اَيۡدِيۡهِمۡ سَدًّا وَّمِنۡ خَلۡفِهِمۡ سَدًّا فَاَغۡشَيۡنٰهُمۡ فَهُمۡ لَا يُبۡصِرُوۡنَ" },
+      { n: 10, ar: "وَسَوَآءٌ عَلَيۡهِمۡ ءَاَنۡذَرۡتَهُمۡ اَمۡ لَمۡ تُنۡذِرۡهُمۡ لَا يُؤۡمِنُوۡنَ" },
+      { n: 11, ar: "اِنَّمَا تُنۡذِرُ مَنِ اتَّبَعَ الذِّكۡرَ وَخَشِىَ الرَّحۡمٰنَ بِالۡغَيۡبِۚ فَبَشِّرۡهُ بِمَغۡفِرَةٍ وَّاَجۡرٍ كَرِيۡمٍ" },
+      { n: 12, ar: "اِنَّا نَحۡنُ نُحۡىِ الۡمَوۡتٰى وَنَكۡتُبُ مَا قَدَّمُوۡا وَاٰثَارَهُمۡؕؔ وَكُلَّ شَىۡءٍ اَحۡصَيۡنٰهُ فِىۡۤ اِمَامٍ مُّبِيۡنٍ" },
+      { n: 13, ar: "وَاضۡرِبۡ لَهُمۡ مَّثَلًا اَصۡحٰبَ الۡقَرۡيَةِ ‌ۘ اِذۡ جَآءَهَا الۡمُرۡسَلُوۡنَۚ" },
+      { n: 14, ar: "اِذۡ اَرۡسَلۡنَاۤ اِلَيۡهِمُ اثۡنَيۡنِ فَكَذَّبُوۡهُمَا فَعَزَّزۡنَا بِثَالِثٍ فَقَالُـوۡۤا اِنَّاۤ اِلَيۡكُمۡ مُّرۡسَلُوۡنَ" },
+      { n: 15, ar: "قَالُوۡا مَاۤ اَنۡـتُمۡ اِلَّا بَشَرٌ مِّثۡلُـنَا ۙ وَمَاۤ اَنۡزَلَ الرَّحۡمٰنُ مِنۡ شَىۡءٍۙ اِنۡ اَنۡـتُمۡ اِلَّا تَكۡذِبُوۡنَ" },
+      { n: 16, ar: "قَالُوۡا رَبُّنَا يَعۡلَمُ اِنَّاۤ اِلَيۡكُمۡ لَمُرۡسَلُوۡنَ" },
+      { n: 17, ar: "وَمَا عَلَيۡنَاۤ اِلَّا الۡبَلٰغُ الۡمُبِيۡنُ" },
+      { n: 18, ar: "قَالُـوۡۤا اِنَّا تَطَيَّرۡنَا بِكُمۡۚ لَٮِٕنۡ لَّمۡ تَنۡتَهُوۡا لَنَرۡجُمَنَّكُمۡ وَلَيَمَسَّنَّكُمۡ مِّنَّا عَذَابٌ اَلِيۡمٌ" },
+      { n: 19, ar: "قَالُوۡا طٰۤٮِٕـرُكُمۡ مَّعَكُمۡؕ اَٮِٕنۡ ذُكِّرۡتُمۡ ؕ بَلۡ اَنۡـتُمۡ قَوۡمٌ مُّسۡرِفُوۡنَ" },
+      { n: 20, ar: "وَجَآءَ مِنۡ اَقۡصَا الۡمَدِيۡنَةِ رَجُلٌ يَّسۡعٰى قَالَ يٰقَوۡمِ اتَّبِعُوا الۡمُرۡسَلِيۡنَۙ‏" },
+      { n: 21, ar: "اتَّبِعُوۡا مَنۡ لَّا يَسۡــٴَــلُكُمۡ اَجۡرًا وَّهُمۡ مُّهۡتَدُوۡنَ" },
+      { n: 22, ar: "وَمَا لِىَ لَاۤ اَعۡبُدُ الَّذِىۡ فَطَرَنِىۡ وَاِلَيۡهِ تُرۡجَعُوۡنَ" },
+      { n: 23, ar: "ءَاَ تَّخِذُ مِنۡ دُوۡنِهٖۤ اٰلِهَةً اِنۡ يُّرِدۡنِ الرَّحۡمٰنُ بِضُرٍّ لَّا تُغۡنِ عَنِّىۡ شَفَاعَتُهُمۡ شَيۡـــًٔا وَّلَا يُنۡقِذُوۡنِ‌ۚ" },
+      { n: 24, ar: "اِنِّىۡۤ اِذًا لَّفِىۡ ضَلٰلٍ مُّبِيۡنٍ" },
+      { n: 25, ar: "اِنِّىۡۤ اٰمَنۡتُ بِرَبِّكُمۡ فَاسۡمَعُوۡنِؕ‏" },
+      { n: 26, ar: "قِيۡلَ ادۡخُلِ الۡجَـنَّةَ ؕ قَالَ يٰلَيۡتَ قَوۡمِىۡ يَعۡلَمُوۡنَۙ" },
+      { n: 27, ar: "بِمَا غَفَرَلِىۡ رَبِّىۡ وَجَعَلَنِىۡ مِنَ الۡمُكۡرَمِيۡنَ" },
+      { n: 28, ar: "وَمَاۤ اَنۡزَلۡنَا عَلٰى قَوۡمِهٖ مِنۡۢ بَعۡدِهٖ مِنۡ جُنۡدٍ مِّنَ السَّمَآءِ وَمَا كُـنَّا مُنۡزِلِيۡنَ" },
+      { n: 29, ar: "اِنۡ كَانَتۡ اِلَّا صَيۡحَةً وَّاحِدَةً فَاِذَا هُمۡ خٰمِدُوۡنَ" },
+      { n: 30, ar: "يٰحَسۡرَةً عَلَى الۡعِبَادِ ؔ‌ۚ مَا يَاۡتِيۡهِمۡ مِّنۡ رَّسُوۡلٍ اِلَّا كَانُوۡا بِهٖ يَسۡتَهۡزِءُوۡنَ" },
+      { n: 31, ar: "اَلَمۡ يَرَوۡا كَمۡ اَهۡلَـكۡنَا قَبۡلَهُمۡ مِّنَ الۡقُرُوۡنِ اَنَّهُمۡ اِلَيۡهِمۡ لَا يَرۡجِعُوۡنَؕ" },
+      { n: 32, ar: "وَاِنۡ كُلٌّ لَّمَّا جَمِيۡعٌ لَّدَيۡنَا مُحۡضَرُوۡنَ" },
+      { n: 33, ar: "وَاٰيَةٌ لَّهُمُ الۡاَرۡضُ الۡمَيۡتَةُ ۖۚ اَحۡيَيۡنٰهَا وَاَخۡرَجۡنَا مِنۡهَا حَبًّا فَمِنۡهُ يَاۡكُلُوۡنَ" },
+      { n: 34, ar: "وَجَعَلۡنَا فِيۡهَا جَنّٰتٍ مِّنۡ نَّخِيۡلٍ وَّاَعۡنَابٍ وَّفَجَّرۡنَا فِيۡهَا مِنَ الۡعُيُوۡنِۙ" }
+    ];
+
+    const RATIB_ITEMS = [
+      { id: "r1", title: "Pengantar Al-Fatihah", ar: "الْفَاتِحَةُ إِلَى رُوحِ صَاحِبِ الرَّاتِبِ قُطْبِ الْإِرْشَادِ الْحَبِيبِ عَبْدِ اللَّهِ بْنِ عَلَوِيٍّ الْحَدَّادِ، وَإِلَى حَضْرَةِ النَّبِيِّ مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، الْفَاتِحَةُ...", count: 1 },
+      { id: "r2", title: "Surat Al-Fatihah", ar: "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ. اَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ. اَلرَّحْمٰنِ الرَّحِيْمِ. مَالِكِ يَوْمِ الدِّيْنِ. إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِيْنُ. اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ. صِرَاطَ الَّذِيْنَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّآلِّيْنَ. آمِيْنَ.", count: 1 },
+      { id: "r3", title: "Ayat Kursi (Al-Baqarah: 255)", ar: "اَللّٰهُ لَآ إِلٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّوْمُ، لَا تَأْخُذُهٗ سِنَةٌ وَّلَا نَوْمٌ، لَهٗ مَا فِى السَّمٰوٰتِ وَمَا فِى الْاَرْضِ، مَنْ ذَا الَّذِيْ يَشْفَعُ عِنْدَهٗٓ إِلَّا بِإِذْنِهٖ، يَعْلَمُ مَا بَيْنَ اَيْدِيْهِمْ وَمَا خَلْفَهُمْ، وَلَا يُحِيْطُوْنَ بِشَيْءٍ مِّنْ عِلْمِهٖٓ إِلَّا بِمَا شَآءَ، وَسِعَ كُرْسِيُّهُ السَّمٰوٰتِ وَالْاَرْضَ، وَلَا يَـُٔوْدُهٗ حِفْظُهُمَا، وَهُوَ الْعَلِيُّ الْعَظِيْمُ.", count: 1 },
+      { id: "r4", title: "Akhir Surat Al-Baqarah (285–286)", ar: "آمَنَ الرَّسُوْلُ بِمَآ أُنْزِلَ إِلَيْهِ مِنْ رَّبِّهٖ وَالْمُؤْمِنُوْنَ، كُلٌّ آمَنَ بِاللّٰهِ وَمَلٰٓئِكَتِهٖ وَكُتُبِهٖ وَرُسُلِهٖ، لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِّنْ رُّسُلِهٖ، وَقَالُوْا سَمِعْنَا وَأَطَعْنَا غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيْرُ. لَا يُكَلِّفُ اللّٰهُ نَفْسًا إِلَّا وُسْعَهَا، لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ، رَبَّنَا لَا تُؤَاخِذْنَآ إِنْ نَّسِيْنَآ أَوْ أَخْطَأْنَا، رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَآ إِصْرًا كَمَا حَمَلْتَهٗ عَلَى الَّذِيْنَ مِنْ قَبْلِنَا، رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهٖ، وَاعْفُ عَنَّا، وَاغْفِرْ لَنَا، وَارْحَمْنَآ، أَنْتَ مَوْلَانَا فَانْصُرْنَا عَلَى الْقَوْمِ الْكَافِرِيْنَ.", count: 1 },
+      { id: "r5", title: "Tahlil & Tauhid", ar: "لَا إِلٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيْكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِي وَيُمِيْتُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيْرٌ.", count: 3 },
+      { id: "r6", title: "Baqiyatus Shalihat", ar: "سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ وَلَا إِلٰهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ.", count: 3 },
+      { id: "r7", title: "Tasbih", ar: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيْمِ.", count: 3 },
+      { id: "r8", title: "Istighfar & Taubat", ar: "رَبَّنَا اغْفِرْ لَنَا وَتُبْ عَلَيْنَا، إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيْمُ.", count: 3 },
+      { id: "r9", title: "Shalawat", ar: "اَللّٰهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ، اَللّٰهُمَّ صَلِّ عَلَيْهِ وَسَلِّمْ.", count: 3 },
+      { id: "r10", title: "Doa Perlindungan", ar: "أَعُوْذُ بِكَلِمَاتِ اللَّهِ التَّآمَّاتِ مِنْ شَرِّ مَا خَلَقَ.", count: 3 },
+      { id: "r11", title: "Doa Tolak Bahaya", ar: "بِسْمِ اللَّهِ الَّذِيْ لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَآءِ وَهُوَ السَّمِيْعُ الْعَلِيْمُ.", count: 3 },
+      { id: "r12", title: "Ikrar Ridha", ar: "رَضِيْنَا بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِيْنًا، وَبِسَيِّدِنَا مُحَمَّدٍ نَبِيًّا.", count: 3 },
+      { id: "r13", title: "Basmalah & Tawakal", ar: "بِسْمِ اللَّهِ وَالْحَمْدُ لِلَّهِ وَالْخَيْرُ وَالشَّرُّ بِمَشِيْئَةِ اللَّهِ.", count: 3 },
+      { id: "r14", title: "Iman & Taubat", ar: "آمَنَّا بِاللَّهِ وَالْيَوْمِ الْآخِرِ، تُبْنَا إِلَى اللَّهِ بَاطِنًا وَظَاهِرًا.", count: 3 },
+      { id: "r15", title: "Permohonan Maaf", ar: "يَا رَبَّنَا وَاعْفُ عَنَّا، وَامْحُ الَّذِيْ كَانَ مِنَّا.", count: 3 },
+      { id: "r16", title: "Doa Husnul Khatimah", ar: "يَا ذَا الْجَلَالِ وَالْإِكْرَامِ، أَمِتْنَا عَلَى دِيْنِ الْإِسْلَامِ.", count: 7 },
+      { id: "r17", title: "Perlindungan dari Kezaliman", ar: "يَا قَوِيُّ يَا مَتِيْنُ، اِكْفِ شَرَّ الظَّالِمِيْنَ.", count: 3 },
+      { id: "r18", title: "Doa Kebaikan Umat", ar: "أَصْلَحَ اللَّهُ أُمُوْرَ الْمُسْلِمِيْنَ، صَرَفَ اللَّهُ شَرَّ الْمُؤْذِيْنَ.", count: 3 },
+      { id: "r19", title: "Asmaul Husna", ar: "يَا عَلِيُّ يَا كَبِيْرُ، يَا عَلِيْمُ يَا قَدِيْرُ، يَا سَمِيْعُ يَا بَصِيْرُ، يَا لَطِيْفُ يَا خَبِيْرُ.", count: 3 },
+      { id: "r20", title: "Pelepas Kesedihan", ar: "يَا فَارِجَ الْهَمِّ، يَا كَاشِفَ الْغَمِّ، يَا مَنْ لِعَبْدِهِ يَغْفِرُ وَيَرْحَمُ.", count: 3 },
+      { id: "r21", title: "Surat Al-Ikhlas", ar: "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ. قُلْ هُوَ اللّٰهُ أَحَدٌ. اَللّٰهُ الصَّمَدُ. لَمْ يَلِدْ وَلَمْ يُوْلَدْ. وَلَمْ يَكُنْ لَّهٗ كُفُوًا أَحَدٌ.", count: 3 },
+      { id: "r22", title: "Surat Al-Falaq", ar: "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ. قُلْ أَعُوْذُ بِرَبِّ الْفَلَقِ. مِنْ شَرِّ مَا خَلَقَ. وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ. وَمِنْ شَرِّ النَّفّٰثٰتِ فِى الْعُقَدِ. وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ.", count: 1 },
+      { id: "r23", title: "Surat An-Nas", ar: "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ. قُلْ أَعُوْذُ بِرَبِّ النَّاسِ. مَلِكِ النَّاسِ. إِلٰهِ النَّاسِ. مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ. الَّذِيْ يُوَسْوِسُ فِيْ صُدُوْرِ النَّاسِ. مِنَ الْجِنَّةِ وَالنَّاسِ.", count: 1 },
+      { id: "r24", title: "Doa Ridha & Surga", ar: "اَللّٰهُمَّ إِنَّا نَسْأَلُكَ رِضَاكَ وَالْجَنَّةَ، وَنَعُوْذُ بِكَ مِنْ سَخَطِكَ وَالنَّارِ.", count: 3 },
+      { id: "r25", title: "Doa Kelembutan", ar: "يَا لَطِيْفًا لَمْ يَزَلْ، اُلْطُفْ بِنَا فِيْمَا نَزَلَ، إِنَّكَ لَطِيْفٌ لَمْ تَزَلْ، اُلْطُفْ بِنَا وَالْمُسْلِمِيْنَ.", count: 3 },
+      { id: "r26", title: "Penutup Rotib Al-Haddad", ar: "اَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ، حَمْدًا يُوَافِيْ نِعَمَهٗ وَيُكَافِئُ مَزِيْدَهٗ. اَللّٰهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى أَهْلِ بَيْتِهٖ وَسَلِّمْ. اَللّٰهُمَّ إِنَّا نَسْأَلُكَ بِحَقِّ الْفَاتِحَةِ الْمُعَظَّمَةِ وَالسَّبْعِ الْمَثَانِيْ أَنْ تَفْتَحَ لَنَا بِكُلِّ خَيْرٍ، وَأَنْ تَتَفَضَّلَ عَلَيْنَا بِكُلِّ خَيْرٍ، وَأَنْ تُعَامِلَنَا مُعَامَلَتَكَ لِأَهْلِ الْخَيْرِ. آمِيْنَ يَا رَبَّ الْعَالَمِيْنَ.", count: 1 }
+    ];
+
+    const TAHLIL_ITEMS = [
+      { id: "t1", title: "Hadharah kepada Nabi Muhammad ﷺ", ar: "إِلَى حَضْرَةِ النَّبِيِّ الْمُصْطَفَى سَيِّدِنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ وَاٰلِهِ وَأَزْوَاجِهِ وَأَوْلَادِهِ وَذُرِّيَّاتِهِ، اَلْفَاتِحَةُ...", count: 1 },
+      { id: "t2", title: "Hadharah Para Nabi, Wali & Ulama", ar: "ثُمَّ إِلَى حَضْرَةِ إِخْوَانِهِ مِنَ الْأَنْبِيَاءِ وَالْمُرْسَلِيْنَ وَالْأَوْلِيَاءِ وَالشُّهَدَاءِ وَالصَّالِحِيْنَ وَالصَّحَابَةِ وَالتَّابِعِيْنَ وَالْعُلَمَاءِ الْعَامِلِيْنَ وَالْمُصَنِّفِيْنَ الْمُخْلِصِيْنَ وَجَمِيْعِ الْمَلَائِكَةِ الْمُقَرَّبِيْنَ، خُصُوْصًا إِلَى سَيِّدِنَا الشَّيْخِ عَبْدِ الْقَادِرِ الْجِيْلَانِيِّ، اَلْفَاتِحَةُ...", count: 1 },
+      { id: "t3", title: "Hadharah Ahli Kubur", ar: "ثُمَّ إِلَى جَمِيْعِ أَهْلِ الْقُبُوْرِ مِنَ الْمُسْلِمِيْنَ وَالْمُسْلِمَاتِ وَالْمُؤْمِنِيْنَ وَالْمُؤْمِنَاتِ مِنْ مَشَارِقِ الْأَرْضِ إِلَى مَغَارِبِهَا بَرِّهَا وَبَحْرِهَا، خُصُوْصًا إِلَى اٰبَائِنَا وَأُمَّهَاتِنَا وَأَجْدَادِنَا وَجَدَّاتِنَا وَمَشَايِخِنَا، اَلْفَاتِحَةُ...", count: 1 },
+      { id: "t4", title: "Surat Al-Ikhlas", ar: "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ. قُلْ هُوَ اللّٰهُ أَحَدٌ. اَللّٰهُ الصَّمَدُ. لَمْ يَلِدْ وَلَمْ يُوْلَدْ. وَلَمْ يَكُنْ لَّهٗ كُفُوًا أَحَدٌ.", count: 3 },
+      { id: "t5", title: "Tahlil & Takbir", ar: "لَا إِلٰهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ.", count: 1 },
+      { id: "t6", title: "Surat Al-Falaq", ar: "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ. قُلْ أَعُوْذُ بِرَبِّ الْفَلَقِ. مِنْ شَرِّ مَا خَلَقَ. وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ. وَمِنْ شَرِّ النَّفّٰثٰتِ فِى الْعُقَدِ. وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ.", count: 1 },
+      { id: "t7", title: "Surat An-Nas", ar: "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ. قُلْ أَعُوْذُ بِرَبِّ النَّاسِ. مَلِكِ النَّاسِ. إِلٰهِ النَّاسِ. مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ. الَّذِيْ يُوَسْوِسُ فِيْ صُدُوْرِ النَّاسِ. مِنَ الْجِنَّةِ وَالنَّاسِ.", count: 1 },
+      { id: "t8", title: "Surat Al-Fatihah", ar: "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ. اَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ. اَلرَّحْمٰنِ الرَّحِيْمِ. مَالِكِ يَوْمِ الدِّيْنِ. إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِيْنُ. اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ. صِرَاطَ الَّذِيْنَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّآلِّيْنَ. آمِيْنَ.", count: 1 },
+      { id: "t9", title: "Awal Surat Al-Baqarah (1–5)", ar: "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ. الٓمّٓ. ذٰلِكَ الْكِتٰبُ لَا رَيْبَ فِيْهِ هُدًى لِّلْمُتَّقِيْنَ. الَّذِيْنَ يُؤْمِنُوْنَ بِالْغَيْبِ وَيُقِيْمُوْنَ الصَّلٰوةَ وَمِمَّا رَزَقْنٰهُمْ يُنْفِقُوْنَ. وَالَّذِيْنَ يُؤْمِنُوْنَ بِمَآ أُنْزِلَ إِلَيْكَ وَمَآ أُنْزِلَ مِنْ قَبْلِكَ وَبِالْآخِرَةِ هُمْ يُوْقِنُوْنَ. أُولٰٓئِكَ عَلٰى هُدًى مِّنْ رَّبِّهِمْ وَأُولٰٓئِكَ هُمُ الْمُفْلِحُوْنَ.", count: 1 },
+      { id: "t10", title: "Ayat Kursi", ar: "اَللّٰهُ لَآ إِلٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّوْمُ، لَا تَأْخُذُهٗ سِنَةٌ وَّلَا نَوْمٌ، لَهٗ مَا فِى السَّمٰوٰتِ وَمَا فِى الْاَرْضِ، مَنْ ذَا الَّذِيْ يَشْفَعُ عِنْدَهٗٓ إِلَّا بِإِذْنِهٖ، يَعْلَمُ مَا بَيْنَ اَيْدِيْهِمْ وَمَا خَلْفَهُمْ، وَلَا يُحِيْطُوْنَ بِشَيْءٍ مِّنْ عِلْمِهٖٓ إِلَّا بِمَا شَآءَ، وَسِعَ كُرْسِيُّهُ السَّمٰوٰتِ وَالْاَرْضَ، وَلَا يَـُٔوْدُهٗ حِفْظُهُمَا، وَهُوَ الْعَلِيُّ الْعَظِيْمُ.", count: 1 },
+      { id: "t11", title: "Permohonan Rahmat", ar: "رَحْمَةُ اللَّهِ وَبَرَكَاتُهُ عَلَيْكُمْ أَهْلَ الْبَيْتِ، إِنَّهُ حَمِيْدٌ مَّجِيْدٌ.", count: 1 },
+      { id: "t12", title: "Istighfar", ar: "أَسْتَغْفِرُ اللَّهَ الْعَظِيْمَ.", count: 3 },
+      { id: "t13", title: "Afdhaludz Dzikri", ar: "أَفْضَلُ الذِّكْرِ فَاعْلَمْ أَنَّهُ: لَا إِلٰهَ إِلَّا اللَّهُ، حَيٌّ مَوْجُوْدٌ.", count: 1 },
+      { id: "t14", title: "Kalimat Tahlil", ar: "لَا إِلٰهَ إِلَّا اللَّهُ.", count: 33 },
+      { id: "t15", title: "Tasbih", ar: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيْمِ.", count: 33 },
+      { id: "t16", title: "Shalawat", ar: "اَللّٰهُمَّ صَلِّ عَلَى حَبِيْبِكَ سَيِّدِنَا مُحَمَّدٍ وَعَلَى اٰلِهِ وَصَحْبِهِ وَسَلِّمْ.", count: 2 },
+      { id: "t17", title: "Doa Tahlil & Arwah", ar: "اَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ، حَمْدَ الشَّاكِرِيْنَ حَمْدَ النَّاعِمِيْنَ، حَمْدًا يُوَافِيْ نِعَمَهُ وَيُكَافِئُ مَزِيْدَهُ، يَا رَبَّنَا لَكَ الْحَمْدُ كَمَا يَنْبَغِيْ لِجَلَالِ وَجْهِكَ وَعَظِيْمِ سُلْطَانِكَ. اَللّٰهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى اٰلِ سَيِّدِنَا مُحَمَّدٍ. اَللّٰهُمَّ اغْفِرْ لَهُمْ وَارْحَمْهُمْ وَعَافِهِمْ وَاعْفُ عَنْهُمْ. اَللّٰهُمَّ أَنْزِلِ الرَّحْمَةَ وَالْمَغْفِرَةَ عَلَى أَهْلِ الْقُبُوْرِ مِنْ أَهْلِ لَا إِلٰهَ إِلَّا اللَّهُ مُحَمَّدٌ رَسُوْلُ اللَّهِ. رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ.", count: 1 }
+    ];
+
+    const state = {
+      activeTab: "yasin",
+      darkMode: false,
+      fontScale: 100,
+      tasbihCount: 0,
+      tasbihTarget: 33,
+      tasbihCycles: 0,
+      tasbihTotal: 0,
+      soundEnabled: true,
+      wiridProgress: {}
+    };
+
+    const STORAGE_KEY = "mejelis_ahlil_khoir_state_v1";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (typeof parsed.darkMode === "boolean") state.darkMode = parsed.darkMode;
+        if (typeof parsed.fontScale === "number") state.fontScale = parsed.fontScale;
+        if (typeof parsed.tasbihCount === "number") state.tasbihCount = parsed.tasbihCount;
+        if (typeof parsed.tasbihTarget === "number") state.tasbihTarget = parsed.tasbihTarget;
+        if (typeof parsed.tasbihCycles === "number") state.tasbihCycles = parsed.tasbihCycles;
+        if (typeof parsed.tasbihTotal === "number") state.tasbihTotal = parsed.tasbihTotal;
+        if (typeof parsed.soundEnabled === "boolean") state.soundEnabled = parsed.soundEnabled;
+      } catch (e) {
+        // Ignore storage errors inside restricted environments
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          darkMode: state.darkMode,
+          fontScale: state.fontScale,
+          tasbihCount: state.tasbihCount,
+          tasbihTarget: state.tasbihTarget,
+          tasbihCycles: state.tasbihCycles,
+          tasbihTotal: state.tasbihTotal,
+          soundEnabled: state.soundEnabled
+        }));
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    function toArabicDigits(num) {
+      const map = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
+      return String(num).replace(/\d/g, (d) => map[Number(d)]);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 2200);
+    }
+
+    // Gentle click sound using Web Audio API
+    let audioCtx = null;
+    function playTick(isCycleComplete) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = isCycleComplete ? "triangle" : "sine";
+        osc.frequency.setValueAtTime(isCycleComplete ? 880 : 520, audioCtx.currentTime);
+        gain.gain.setValueAtTime(isCycleComplete ? 0.14 : 0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (isCycleComplete ? 0.25 : 0.07));
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + (isCycleComplete ? 0.26 : 0.08));
+      } catch (e) {
+        // Silent fallback if audio unavailable
+      }
+    }
+
+    function applyThemeAndFont() {
+      document.body.classList.toggle("dark-mode", state.darkMode);
+      const dmIcon = document.getElementById("darkModeIcon");
+      const dmText = document.getElementById("darkModeText");
+      if (dmIcon && dmText) {
+        dmIcon.textContent = state.darkMode ? "☀️" : "🌙";
+        dmText.textContent = state.darkMode ? "Terang" : "Malam";
+      }
+      const rem = (1.95 * (state.fontScale / 100)).toFixed(2);
+      document.documentElement.style.setProperty("--arabic-size", rem + "rem");
+      const label = document.getElementById("fontSizeLabel");
+      if (label) label.textContent = state.fontScale + "%";
+    }
+
+    function renderYasin(ayahs) {
+      const container = document.getElementById("yasinList");
+      if (!container) return;
+      container.innerHTML = ayahs.map((item) => `
+        <div class="rounded-xl p-3.5 border" style="border-color: var(--border-soft); background: rgba(6, 95, 70, 0.025);">
+          <p class="font-arabic leading-[2.3]" style="color: var(--text-main);">
+            ${item.ar}
+            <span class="ayah-badge" title="Ayat ${item.n}">${toArabicDigits(item.n)}</span>
+          </p>
+        </div>
+      `).join("");
+    }
+
+    async function fetchFullYasin() {
+      const statusEl = document.getElementById("yasinStatus");
+      const reloadBtn = document.getElementById("reloadYasinBtn");
+      // Show embedded verses immediately so the app is never blank
+      renderYasin(YASIN_FALLBACK);
+      if (statusEl) {
+        statusEl.textContent = "Memuat 83 ayat...";
+        statusEl.className = "text-[11px] px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 font-medium";
+      }
+      try {
+        const res = await fetch("https://api.alquran.cloud/v1/surah/36/quran-uthmani");
+        if (!res.ok) throw new Error("Network error");
+        const json = await res.json();
+        const ayahs = (json && json.data && Array.isArray(json.data.ayahs))
+          ? json.data.ayahs.map((a) => ({
+              n: a.numberInSurah,
+              ar: a.numberInSurah === 1
+                ? String(a.text).replace(/^بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ\s*/, "")
+                : a.text
+            }))
+          : [];
+        if (ayahs.length >= 83) {
+          renderYasin(ayahs);
+          if (statusEl) {
+            statusEl.textContent = "Lengkap 83 ayat";
+            statusEl.className = "text-[11px] px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-medium";
+          }
+          if (reloadBtn) reloadBtn.classList.add("hidden");
+        } else {
+          throw new Error("Incomplete surah");
+        }
+      } catch (err) {
+        if (statusEl) {
+          statusEl.textContent = "Menampilkan ayat 1–34 (offline)";
+          statusEl.className = "text-[11px] px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 font-medium";
+        }
+        if (reloadBtn) reloadBtn.classList.remove("hidden");
+      }
+    }
+
+    function renderWiridList(containerId, items) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      container.innerHTML = items.map((item, idx) => {
+        const done = state.wiridProgress[item.id] || 0;
+        const complete = done >= item.count;
+        return `
+          <div class="rounded-xl p-4 border space-y-2.5 transition" style="border-color: ${complete ? '#16a34a' : 'var(--border-soft)'}; background: ${complete ? 'rgba(22,163,74,0.06)' : 'rgba(6,95,70,0.02)'};">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-xs font-semibold" style="color: var(--text-muted);">${idx + 1}. ${item.title}</span>
+              ${item.count > 1 ? `
+                <button type="button" data-wirid-id="${item.id}" data-wirid-max="${item.count}" data-container="${containerId}" class="wirid-counter-btn inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border transition ${complete ? 'bg-[#16a34a] text-white border-[#16a34a]' : 'bg-amber-50 text-amber-900 border-[#c59b27]'}">
+                  <span>${complete ? '✓ Selesai' : 'Dibaca ' + done + '/' + item.count + 'x'}</span>
+                </button>
+              ` : `
+                <span class="text-[11px] px-2.5 py-0.5 rounded-full font-semibold bg-emerald-100 text-emerald-800">1x</span>
+              `}
+            </div>
+            <p class="font-arabic leading-[2.3]" style="color: var(--text-main);">${item.ar}</p>
+          </div>
+        `;
+      }).join("");
+
+      container.querySelectorAll(".wirid-counter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-wirid-id");
+          const max = Number(btn.getAttribute("data-wirid-max"));
+          const current = state.wiridProgress[id] || 0;
+          const next = current >= max ? 0 : current + 1;
+          state.wiridProgress[id] = next;
+          playTick(next === max);
+          renderWiridList(containerId, items);
+        });
+      });
+    }
+
+    function updateTasbihUI() {
+      const countEl = document.getElementById("tasbihCount");
+      const targetTextEl = document.getElementById("tasbihTargetText");
+      const cyclesEl = document.getElementById("tasbihCycles");
+      const totalEl = document.getElementById("tasbihTotal");
+      const ringEl = document.getElementById("tasbihRing");
+      const soundBtn = document.getElementById("tasbihSoundBtn");
+
+      if (countEl) countEl.textContent = String(state.tasbihCount);
+      if (targetTextEl) targetTextEl.textContent = state.tasbihTarget > 0 ? "Target: " + state.tasbihTarget : "Mode Bebas";
+      if (cyclesEl) cyclesEl.textContent = String(state.tasbihCycles);
+      if (totalEl) totalEl.textContent = String(state.tasbihTotal);
+      if (soundBtn) soundBtn.textContent = state.soundEnabled ? "🔊 Suara: Aktif" : "🔇 Suara: Senyap";
+
+      const circumference = 2 * Math.PI * 98;
+      if (ringEl) {
+        if (state.tasbihTarget > 0) {
+          const ratio = Math.min(state.tasbihCount / state.tasbihTarget, 1);
+          ringEl.style.strokeDashoffset = String(circumference * (1 - ratio));
+        } else {
+          ringEl.style.strokeDashoffset = "0";
+        }
+      }
+
+      document.querySelectorAll(".target-btn").forEach((btn) => {
+        const val = Number(btn.getAttribute("data-target"));
+        const isActive = val === state.tasbihTarget;
+        btn.style.backgroundColor = isActive ? "#065f46" : "transparent";
+        btn.style.color = isActive ? "#ffffff" : "var(--text-main)";
+        btn.style.borderColor = isActive ? "#c59b27" : "var(--border-soft)";
+      });
+    }
+
+    function incrementTasbih() {
+      state.tasbihCount += 1;
+      state.tasbihTotal += 1;
+      let completedCycle = false;
+      if (state.tasbihTarget > 0 && state.tasbihCount >= state.tasbihTarget) {
+        completedCycle = true;
+        state.tasbihCycles += 1;
+        state.tasbihCount = 0;
+        showToast("Alhamdulillah! Target " + state.tasbihTarget + " tercapai.");
+      }
+      playTick(completedCycle);
+      try {
+        if (navigator.vibrate) navigator.vibrate(completedCycle ? [40, 40, 40] : 18);
+      } catch (e) {
+        // Ignore vibrate errors
+      }
+      const btn = document.getElementById("tasbihBtn");
+      if (btn) {
+        btn.classList.add("pressed");
+        setTimeout(() => btn.classList.remove("pressed"), 90);
+      }
+      saveState();
+      updateTasbihUI();
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
+      });
+      document.querySelectorAll(".tab-panel").forEach((panel) => {
+        panel.classList.toggle("hidden", panel.id !== "panel-" + tabName);
+      });
+    }
+
+    function copyToClipboard(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast("Nomor 083119840378 disalin");
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Nomor 083119840378 disalin");
+      } catch (e) {
+        showToast("Gagal menyalin nomor");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function init() {
+      loadState();
+      applyThemeAndFont();
+
+      // Tabs
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
+      });
+
+      // Reading controls
+      const decBtn = document.getElementById("fontDecBtn");
+      const incBtn = document.getElementById("fontIncBtn");
+      const darkBtn = document.getElementById("darkModeBtn");
+      if (decBtn) {
+        decBtn.addEventListener("click", () => {
+          state.fontScale = Math.max(75, state.fontScale - 10);
+          applyThemeAndFont();
+          saveState();
+        });
+      }
+      if (incBtn) {
+        incBtn.addEventListener("click", () => {
+          state.fontScale = Math.min(150, state.fontScale + 10);
+          applyThemeAndFont();
+          saveState();
+        });
+      }
+      if (darkBtn) {
+        darkBtn.addEventListener("click", () => {
+          state.darkMode = !state.darkMode;
+          applyThemeAndFont();
+          saveState();
+        });
+      }
+
+      // Reload Yasin
+      const reloadYasinBtn = document.getElementById("reloadYasinBtn");
+      if (reloadYasinBtn) reloadYasinBtn.addEventListener("click", fetchFullYasin);
+
+      // Tasbih controls
+      const tasbihBtn = document.getElementById("tasbihBtn");
+      if (tasbihBtn) tasbihBtn.addEventListener("click", incrementTasbih);
+
+      document.querySelectorAll(".target-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.tasbihTarget = Number(btn.getAttribute("data-target"));
+          saveState();
+          updateTasbihUI();
+        });
+      });
+
+      const undoBtn = document.getElementById("tasbihUndoBtn");
+      if (undoBtn) {
+        undoBtn.addEventListener("click", () => {
+          if (state.tasbihCount > 0) {
+            state.tasbihCount -= 1;
+            if (state.tasbihTotal > 0) state.tasbihTotal -= 1;
+            saveState();
+            updateTasbihUI();
+          }
+        });
+      }
+
+      const soundBtn = document.getElementById("tasbihSoundBtn");
+      if (soundBtn) {
+        soundBtn.addEventListener("click", () => {
+          state.soundEnabled = !state.soundEnabled;
+          saveState();
+          updateTasbihUI();
+        });
+      }
+
+      // Reset modal
+      const resetModal = document.getElementById("resetModal");
+      const resetBtn = document.getElementById("tasbihResetBtn");
+      const cancelResetBtn = document.getElementById("cancelResetBtn");
+      const confirmResetBtn = document.getElementById("confirmResetBtn");
+      if (resetBtn && resetModal) {
+        resetBtn.addEventListener("click", () => {
+          resetModal.classList.remove("hidden");
+          resetModal.classList.add("flex");
+        });
+      }
+      if (cancelResetBtn && resetModal) {
+        cancelResetBtn.addEventListener("click", () => {
+          resetModal.classList.add("hidden");
+          resetModal.classList.remove("flex");
+        });
+      }
+      if (confirmResetBtn && resetModal) {
+        confirmResetBtn.addEventListener("click", () => {
+          state.tasbihCount = 0;
+          saveState();
+          updateTasbihUI();
+          resetModal.classList.add("hidden");
+          resetModal.classList.remove("flex");
+          showToast("Hitungan tasbih direset ke 0");
+        });
+      }
+
+      // Keyboard shortcut for tasbih
+      document.addEventListener("keydown", (e) => {
+        if (state.activeTab === "dzikir" && (e.code === "Space" || e.code === "Enter")) {
+          const tag = (document.activeElement && document.activeElement.tagName) || "";
+          if (tag !== "BUTTON" && tag !== "A" && tag !== "INPUT") {
+            e.preventDefault();
+            incrementTasbih();
+          }
+        }
+      });
+
+      // Initial renders
+      renderWiridList("ratibList", RATIB_ITEMS);
+      renderWiridList("tahlilList", TAHLIL_ITEMS);
+      updateTasbihUI();
+      fetchFullYasin();
+    }
+
+    init();
+  </script>
+</body>
+</html>
