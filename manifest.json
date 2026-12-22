@@ -1,0 +1,38 @@
+{
+  "name": "Mejelis Ahlil Khoir - Brumbungan Kidul",
+  "short_name": "Ahlil Khoir",
+  "description": "Aplikasi bacaan Surat Yasin, Rotib Al-Haddad, Tahlil NU, Maulid, dan Dzikir Mejelis Ahlil Khoir - Brumbungan Kidul.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0F3D2E",
+  "theme_color": "#0F3D2E",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
